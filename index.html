@@ -1,0 +1,291 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hub { padding: 2rem 1rem 3rem; max-width: 900px; margin: 0 auto; }
+  .top-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 0.5rem; }
+  .page-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--color-text-primary); line-height: 1.2; margin-bottom: 0.4rem; }
+  .page-sub { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 2rem; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 18px; border-radius: 100px; border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--color-text-secondary); cursor: pointer; transition: all 0.2s; }
+  .tab-btn.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+  .platform-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 100px; margin-bottom: 10px; }
+  .badge-li { background: #E7F0FF; color: #0A66C2; }
+  .badge-ig { background: #FDE8F4; color: #C13584; }
+  .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .post-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; cursor: pointer; transition: border-color 0.2s, transform 0.15s; position: relative; overflow: hidden; }
+  .post-card:hover { border-color: var(--color-border-primary); transform: translateY(-2px); }
+  .post-card.expanded { border-color: #0A66C2; }
+  .accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+  .bar-blue { background: #0A66C2; }
+  .bar-pink { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); }
+  .bar-teal { background: #1D9E75; }
+  .bar-amber { background: #BA7517; }
+  .bar-coral { background: #D85A30; }
+  .bar-purple { background: #534AB7; }
+  .post-number { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; color: var(--color-text-tertiary); margin-bottom: 6px; letter-spacing: 0.08em; }
+  .post-hook { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--color-text-primary); line-height: 1.3; margin-bottom: 10px; }
+  .post-theme { font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .theme-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-text-tertiary); flex-shrink: 0; }
+  .expand-hint { font-size: 12px; color: #0A66C2; margin-top: 10px; user-select: none; }
+  .script-box { margin-top: 14px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; border-left: 2px solid #0A66C2; }
+  .script-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-tertiary); margin-bottom: 8px; }
+  .script-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.65; white-space: pre-wrap; }
+  .visual-tip { margin-top: 10px; padding: 8px 10px; background: var(--color-background-warning); border-radius: var(--border-radius-md); font-size: 12px; color: var(--color-text-warning); display: flex; gap: 6px; }
+  .cta-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .cta-chip { font-size: 11px; padding: 4px 10px; border-radius: 100px; background: var(--color-background-secondary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); }
+  .section-header { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.1em; margin: 2rem 0 1rem; display: flex; align-items: center; gap: 8px; }
+  .section-line { flex: 1; height: 0.5px; background: var(--color-border-tertiary); }
+  .stats-row { display: flex; gap: 12px; margin-bottom: 2rem; flex-wrap: wrap; }
+  .stat-pill { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 16px; flex: 1; min-width: 100px; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--color-text-primary); }
+  .stat-desc { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .hidden { display: none; }
+</style>
+
+<div class="hub">
+  <p class="top-label">UTS Training Academy — teachaitools.com</p>
+  <h1 class="page-title">Social Media Post Ideas</h1>
+  <p class="page-sub">AI Training for Job Seekers & Professional Development · Click any card to expand the full script</p>
+
+  <div class="stats-row">
+    <div class="stat-pill"><div class="stat-num">12</div><div class="stat-desc">Post ideas</div></div>
+    <div class="stat-pill"><div class="stat-num">2</div><div class="stat-desc">Platforms</div></div>
+    <div class="stat-pill"><div class="stat-num">6</div><div class="stat-desc">Content themes</div></div>
+    <div class="stat-pill"><div class="stat-num">100%</div><div class="stat-desc">Ready to post</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-all" onclick="filterPosts('all')">All posts</button>
+    <button class="tab-btn" id="tab-linkedin" onclick="filterPosts('linkedin')">LinkedIn</button>
+    <button class="tab-btn" id="tab-instagram" onclick="filterPosts('instagram')">Instagram</button>
+  </div>
+
+  <div id="posts-container"></div>
+</div>
+
+<script>
+var posts = [
+  {
+    id: 1,
+    platform: 'linkedin',
+    theme: 'Fear of being left behind',
+    bar: 'bar-blue',
+    hook: 'Your competition just learned AI.\nDid you?',
+    script: 'Your competition just learned AI.\nDid you?\n\n44% of employers now expect AI skills from job applicants.\n\nNot "nice to have." Expected.\n\nAt UTS Training Academy, we teach you:\n✦ ChatGPT, Claude & Gemini — for real workflows\n✦ AI for job applications, interviews & career growth\n✦ No jargon. No coding. Just results.\n\nCertificate included. Start this week.\n\n📍 Live online & in-person (Nottingham)\n👇 Book your free discovery call — link in comments',
+    visual: '🎨 Bold split screen — "Before AI" vs "After AI" on your CV/career',
+    ctas: ['Link in comments', 'Free discovery call', 'Certificate of completion']
+  },
+  {
+    id: 2,
+    platform: 'instagram',
+    theme: 'Carousel — step by step',
+    bar: 'bar-pink',
+    hook: '5 AI tools that could\nget you hired faster 🔥',
+    script: 'SLIDE 1: 5 AI tools that could get you hired faster 🔥\n\nSLIDE 2: #1 ChatGPT\nRewrite your CV in seconds. No guessing.\n\nSLIDE 3: #2 Claude\nCraft cover letters that actually sound like you.\n\nSLIDE 4: #3 Gemini\nResearch any company in 60 seconds.\n\nSLIDE 5: #4 Perplexity\nAnswer interview questions with real-time data.\n\nSLIDE 6: #5 AI Automation\nSchedule, follow up, stay organised — on autopilot.\n\nSLIDE 7: We teach ALL of these.\nIn plain English. With a certificate. 🎓\nLink in bio → Book a free call',
+    visual: '🎨 Numbered carousel with bold tool icons & short punchy descriptions per slide',
+    ctas: ['Link in bio', 'Save this post', 'Tag a job seeker']
+  },
+  {
+    id: 3,
+    platform: 'linkedin',
+    theme: 'Stat-shock opener',
+    bar: 'bar-teal',
+    hook: 'Workers who use AI earn\n25% more. True story.',
+    script: 'Workers who use AI earn 25% more.\nTrue story.\n\nMcKinsey, 2024.\n\nBut here\'s what most people miss — it\'s not about knowing AI.\nIt\'s about knowing how to use AI for YOUR job.\n\nThat\'s exactly what we do at UTS Training Academy.\n\nWe design your training around:\n→ Your industry\n→ Your role\n→ Your actual daily tasks\n\nSo you leave every session with skills you can use the next morning.\n\nFree 30-min discovery call. No pressure.\n↓ Comment "AI" and I\'ll send you the link.',
+    visual: '🎨 Clean stat graphic — "25% more" in giant bold type with brand colours',
+    ctas: ['Comment "AI"', 'Free discovery call', 'Share with your network']
+  },
+  {
+    id: 4,
+    platform: 'instagram',
+    theme: 'Relatable moment',
+    bar: 'bar-pink',
+    hook: 'POV: You just discovered\nAI can write your cover\nletter in 30 seconds 😭',
+    script: 'POV: You just discovered AI can write your cover letter in 30 seconds 😭\n\nWhere was this during my last 47 job applications??\n\nThe wild part? That\'s just the beginning.\n\nAI can help you:\n→ Tailor your CV to any job in 2 mins\n→ Prep for interviews using real job descriptions\n→ Research companies before you walk in\n→ Follow up professionally, automatically\n\nWe teach you all of it. Practically. No tech background needed.\n\n🎓 Certificate included.\n📍 Online & in-person.\n\nLink in bio. Your next job could be your best one yet.',
+    visual: '🎨 Funny relatable Reel/video or meme-style graphic. Use trending audio for Reels.',
+    ctas: ['Link in bio', 'Share this', 'Tag someone job hunting']
+  },
+  {
+    id: 5,
+    platform: 'linkedin',
+    theme: 'Professional credibility',
+    bar: 'bar-purple',
+    hook: 'We don\'t do theory.\nYou leave every session\nwith something you can\nuse tomorrow.',
+    script: 'We don\'t do theory.\n\nEvery session at UTS Training Academy is built around one rule:\n\nYou should be able to use what you learn immediately.\n\nOur job seekers & professionals leave with:\n\n✅ A personal prompt library for their role\n✅ AI workflows mapped to their actual job tasks\n✅ A certificate to add to LinkedIn & their CV\n✅ Session recordings to revisit anytime\n\nNo jargon. No padding. No death by PowerPoint.\n\nJust real skills, fast.\n\n🔗 Browse courses at teachaitools.com',
+    visual: '🎨 Clean "What you get" checklist graphic with strong brand colours',
+    ctas: ['Visit website', 'Share with your team', 'Book a call']
+  },
+  {
+    id: 6,
+    platform: 'instagram',
+    theme: 'Transformation story',
+    bar: 'bar-coral',
+    hook: 'Before AI training →\nAfter AI training ✨',
+    script: 'Before AI training:\n😩 Hours writing CVs that go nowhere\n😩 Interview prep that feels like guesswork\n😩 Watching others get the jobs you want\n\nAfter AI training:\n✨ CV tailored to every job in minutes\n✨ Interview answers backed by real research\n✨ AI working FOR you, not against you\n\nThis is exactly what we teach at UTS Training Academy.\n\nPractical. Personal. Certified.\n\n📲 Link in bio to book your free call.\nYour dream job is closer than you think.',
+    visual: '🎨 Bold before/after split graphic or Reels transformation format',
+    ctas: ['Link in bio', 'Save this', 'DM us "ready"']
+  },
+  {
+    id: 7,
+    platform: 'linkedin',
+    theme: 'Myth-busting',
+    bar: 'bar-amber',
+    hook: '"I\'m not a tech person."\n\nGood. Neither are most\nof our students.',
+    script: '"I\'m not a tech person."\n\nGood. Neither are most of our students.\n\nAI training doesn\'t require:\n✗ A tech background\n✗ Coding experience\n✗ Hours of self-study\n\nIt requires:\n✓ 2–3 hours of focused, practical training\n✓ A trainer who speaks your language\n✓ A programme built around YOUR role\n\nWe\'ve trained:\n→ Healthcare educators\n→ Charity leaders\n→ Finance professionals\n→ Career changers at every level\n\nIf you can use Google, you can learn AI.\n\n📞 Book a free 30-min call. We\'ll figure out where to start together.',
+    visual: '🎨 Text-forward graphic with myth vs reality layout. Clean, confident typography.',
+    ctas: ['Book free call', 'Share with a friend', 'Save for later']
+  },
+  {
+    id: 8,
+    platform: 'instagram',
+    theme: 'Quick value — tips',
+    bar: 'bar-teal',
+    hook: '3 ways AI can help you\nland your next job 👇',
+    script: '3 ways AI can help you land your next job 👇\n\n1️⃣ CV in minutes, not hours\nPaste the job description. Let AI tailor your CV to it. Done.\n\n2️⃣ Interview prep on demand\n"What are the top 10 questions for a [job title] interview?" — ask AI. Practice your answers. Show up confident.\n\n3️⃣ Research like a pro\nIn 5 minutes, know the company\'s values, recent news, and what they\'re actually looking for.\n\nWant to learn exactly how to do all of this?\n\nWe teach it. Practically. With a certificate.\n\n🔗 Link in bio — book your free discovery call',
+    visual: '🎨 Bold numbered carousel or punchy 30-sec Reel demo format',
+    ctas: ['Link in bio', 'Save this post', 'Tag someone job hunting']
+  },
+  {
+    id: 9,
+    platform: 'linkedin',
+    theme: 'Urgency / FOMO',
+    bar: 'bar-blue',
+    hook: 'AI isn\'t replacing workers.\nIt\'s replacing workers\nwho don\'t know AI.',
+    script: 'AI isn\'t replacing workers.\n\nIt\'s replacing workers who don\'t know AI.\n\nThe shift is already happening. The question is which side of it you\'ll be on.\n\n→ Employers are filtering for AI skills\n→ Promotions are going to those who use AI strategically\n→ Job seekers with AI skills get callbacks faster\n\nAt UTS Training Academy, we make sure you\'re on the right side.\n\n🎓 Practical. Certified. Role-specific.\n📍 Live online, in-person & 1-to-1.\n\nYour next career move starts with one free call. Book it today.\n\n#AITraining #FutureOfWork #JobSeekers #ProfessionalDevelopment #UTS',
+    visual: '🎨 Strong typographic post — big bold quote with contrasting colours',
+    ctas: ['Book free call', 'Repost to your network', 'Comment your industry']
+  },
+  {
+    id: 10,
+    platform: 'instagram',
+    theme: 'Social proof / results',
+    bar: 'bar-purple',
+    hook: '"I got the job. The AI\ninterview prep actually worked."',
+    script: '"I got the job. The AI interview prep actually worked." 🎉\n\nThis is why we do what we do.\n\nAt UTS Training Academy, we teach job seekers to use AI as their secret weapon:\n\n→ Smarter CVs\n→ Sharper interview answers\n→ Faster company research\n→ More confident you\n\nYou don\'t need to be technical. You need the right training.\n\n📜 Certificate included on every programme.\n📍 Online & in-person available.\n\n🔗 Link in bio. Book your free discovery call today.',
+    visual: '🎨 Quote card with warm colour background + certificate image. Story format also works.',
+    ctas: ['Link in bio', 'Share your win', 'DM us "I\'m ready"']
+  },
+  {
+    id: 11,
+    platform: 'linkedin',
+    theme: 'Behind the scenes',
+    bar: 'bar-coral',
+    hook: 'Here\'s what happens in\nyour first AI training\nsession with us.',
+    script: 'Here\'s what happens in your first AI training session with us.\n\nSession 1 — Getting AI working for YOUR career:\n\n🕐 0–15 min: We map out your actual job goals & pain points\n🕐 15–40 min: You build your first AI-powered CV draft — live\n🕐 40–55 min: We create a prompt library tailored to your role\n🕐 55–60 min: You leave with a real output. Not notes. Output.\n\nEvery session is recorded and sent to you.\nEvery programme ends with a certificate.\n\nThis is practical AI training, not theory.\n\nBook your free discovery call at teachaitools.com\n↓ I\'ll see you in session 1.',
+    visual: '🎨 Clean timeline/process infographic or a short "day in training" Reel',
+    ctas: ['Book free call', 'Visit teachaitools.com', 'Share this']
+  },
+  {
+    id: 12,
+    platform: 'instagram',
+    theme: 'Direct CTA / offer',
+    bar: 'bar-amber',
+    hook: 'Free 30-min call.\nWe design your AI\ntraining around YOU. 🎯',
+    script: 'Free 30-min call. We design your AI training around YOU. 🎯\n\nHere\'s how it works:\n\n1. You book a free discovery call (30 mins)\n2. We learn about your goals, your industry, your challenges\n3. We design a programme specifically for you\n4. You train at your pace, in your format\n5. You get certified 🎓\n\nNo generic courses.\nNo wasted time.\nJust AI skills that work for your life.\n\nWe\'ve trained:\nHealthcare pros · Coaches · Finance teams · Job seekers · Career changers\n\nLink in bio 👆 Book your free call today.',
+    visual: '🎨 Clean step-by-step process graphic or a short "what to expect" Reel',
+    ctas: ['Link in bio', 'Book free call', 'DM us to learn more']
+  }
+];
+
+var expanded = {};
+
+function toggleCard(id) {
+  expanded[id] = !expanded[id];
+  var scriptEl = document.getElementById('script-' + id);
+  var hintEl = document.getElementById('hint-' + id);
+  var cardEl = document.getElementById('card-' + id);
+  if (expanded[id]) {
+    scriptEl.style.display = 'block';
+    hintEl.textContent = '▴ Collapse script';
+    cardEl.classList.add('expanded');
+  } else {
+    scriptEl.style.display = 'none';
+    hintEl.textContent = '▾ Click to see full script';
+    cardEl.classList.remove('expanded');
+  }
+}
+
+function filterPosts(type) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-' + type).classList.add('active');
+
+  var filtered;
+  if (type === 'linkedin') filtered = posts.filter(function(p) { return p.platform === 'linkedin'; });
+  else if (type === 'instagram') filtered = posts.filter(function(p) { return p.platform === 'instagram'; });
+  else filtered = posts;
+
+  renderPosts(filtered);
+}
+
+function makeCard(post) {
+  var div = document.createElement('div');
+  div.className = 'post-card';
+  div.id = 'card-' + post.id;
+  div.setAttribute('onclick', 'toggleCard(' + post.id + ')');
+
+  var badgeHTML = post.platform === 'linkedin'
+    ? '<span class="platform-badge badge-li">in LinkedIn</span>'
+    : '<span class="platform-badge badge-ig">▲ Instagram</span>';
+
+  var ctaHTML = post.ctas.map(function(c) {
+    return '<span class="cta-chip">' + c + '</span>';
+  }).join('');
+
+  var hookHTML = post.hook.replace(/\n/g, '<br>');
+  var scriptHTML = post.hook ? post.script.replace(/\n/g, '<br>') : '';
+
+  div.innerHTML =
+    '<div class="accent-bar ' + post.bar + '"></div>' +
+    '<p class="post-number">POST ' + String(post.id).padStart(2, '0') + '</p>' +
+    badgeHTML +
+    '<p class="post-theme"><span class="theme-dot"></span>' + post.theme + '</p>' +
+    '<h3 class="post-hook">' + hookHTML + '</h3>' +
+    '<p class="expand-hint" id="hint-' + post.id + '">▾ Click to see full script</p>' +
+    '<div id="script-' + post.id + '" style="display:none;">' +
+      '<div class="script-box">' +
+        '<p class="script-label">Full post script</p>' +
+        '<p class="script-text">' + scriptHTML + '</p>' +
+      '</div>' +
+      '<div class="visual-tip"><span>💡</span><span>' + post.visual + '</span></div>' +
+      '<div class="cta-row">' + ctaHTML + '</div>' +
+    '</div>';
+
+  return div;
+}
+
+function renderPosts(list) {
+  var container = document.getElementById('posts-container');
+  container.innerHTML = '';
+  expanded = {};
+
+  var liPosts = list.filter(function(p) { return p.platform === 'linkedin'; });
+  var igPosts = list.filter(function(p) { return p.platform === 'instagram'; });
+
+  if (liPosts.length > 0) {
+    var liHeader = document.createElement('div');
+    liHeader.className = 'section-header';
+    liHeader.innerHTML = '<span>LinkedIn</span><div class="section-line"></div>';
+    container.appendChild(liHeader);
+
+    var liGrid = document.createElement('div');
+    liGrid.className = 'posts-grid';
+    liPosts.forEach(function(p) { liGrid.appendChild(makeCard(p)); });
+    container.appendChild(liGrid);
+  }
+
+  if (igPosts.length > 0) {
+    var igHeader = document.createElement('div');
+    igHeader.className = 'section-header';
+    igHeader.innerHTML = '<span>Instagram</span><div class="section-line"></div>';
+    container.appendChild(igHeader);
+
+    var igGrid = document.createElement('div');
+    igGrid.className = 'posts-grid';
+    igPosts.forEach(function(p) { igGrid.appendChild(makeCard(p)); });
+    container.appendChild(igGrid);
+  }
+}
+
+renderPosts(posts);
+</script>
